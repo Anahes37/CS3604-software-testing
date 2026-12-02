@@ -1,0 +1,32 @@
+{
+  "name": "course-whitebox-demo",
+  "version": "0.8.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "start": "node cli.mjs serve",
+    "doctor": "node cli.mjs doctor",
+    "plan": "node cli.mjs plan",
+    "preview": "node cli.mjs preview",
+    "run": "node cli.mjs run",
+    "report": "node cli.mjs report",
+    "rehearse": "node rehearsal/run.mjs",
+    "test": "node --test runner/applications.test.mjs runner/process.test.mjs runner/coverage.test.mjs report/report.test.mjs report/browser.test.mjs workbench/workbench.test.mjs workbench/runs.test.mjs workbench/results.test.mjs workbench/history.test.mjs workbench/highlight.test.mjs workbench/manual.test.mjs lib/platform.test.mjs workbench/custom.test.mjs",
+    "test:headed": "node --test workbench/headed.test.mjs",
+    "setup": "node setup.mjs",
+    "check:env": "node setup.mjs --check"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.58.2",
+    "@bcoe/v8-coverage": "0.2.3",
+    "@jridgewell/trace-mapping": "0.3.31",
+    "esbuild": "0.25.9",
+    "istanbul-lib-coverage": "3.2.2",
+    "istanbul-lib-report": "3.0.1",
+    "istanbul-reports": "3.1.7",
+    "v8-to-istanbul": "9.3.0"
+  }
+}

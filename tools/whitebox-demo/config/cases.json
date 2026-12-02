@@ -1,0 +1,10 @@
+[
+  { "id": "recent-record", "kind": "baseline", "file": "REQ-7.1.spec.ts", "title": "REQ-7.1: Record shelf visit" },
+  { "id": "recent-reopen", "kind": "baseline", "file": "REQ-7.1.spec.ts", "title": "REQ-7.1: Reopen visited shelf" },
+  { "id": "favorite-add", "kind": "baseline", "file": "REQ-8.1.spec.ts", "title": "REQ-8.1: Favorite a book" },
+  { "id": "favorite-remove", "kind": "baseline", "file": "REQ-8.1.spec.ts", "title": "REQ-8.1: Persist removal of a favorite" },
+  { "id": "favorite-open", "kind": "baseline", "file": "REQ-8.2.spec.ts", "title": "REQ-8.2: Open favorited book" },
+  { "id": "recent-retains-favorite", "kind": "demo", "file": "recent-favorite.spec.ts", "title": "Favoriting retains the viewed target" },
+  { "id": "anonymous-home", "kind": "demo", "file": "anonymous-home.spec.ts", "title": "Anonymous homepage takes the early return" },
+  { "id": "shelf-delete-control", "kind": "demo", "file": "shelf-delete.spec.ts", "title": "Confirming shelf deletion adds execution coverage" }
+]

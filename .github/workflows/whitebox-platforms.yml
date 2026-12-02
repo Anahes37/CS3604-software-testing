@@ -1,0 +1,64 @@
+name: Whitebox Windows macOS Linux
+on:
+  workflow_dispatch:
+  push:
+    paths: ['tools/whitebox-demo/**', 'applications/**', '.github/workflows/whitebox-platforms.yml']
+  pull_request:
+    paths: ['tools/whitebox-demo/**', 'applications/**', '.github/workflows/whitebox-platforms.yml']
+jobs:
+  compatibility:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install six-app environment
+        if: runner.os != 'Linux'
+        run: node tools/whitebox-demo/setup.mjs
+      - name: Install six-app environment and Linux browser libraries
+        if: runner.os == 'Linux'
+        run: node tools/whitebox-demo/setup.mjs --with-deps
+      - name: Tool regression tests
+        working-directory: tools/whitebox-demo
+        run: npm test
+      - name: Six-app headless, coverage, manual and headed checks
+        if: runner.os != 'Linux'
+        working-directory: tools/whitebox-demo
+        run: node rehearsal/compatibility.mjs --headed
+      - name: Imported Node and Python headed checks
+        if: runner.os != 'Linux'
+        working-directory: tools/whitebox-demo
+        env:
+          WHITEBOX_TEST_CUSTOM_HEADED: '1'
+        run: node --test --test-name-pattern="custom import" workbench/custom.test.mjs
+      - name: Six-app checks with virtual Linux display
+        if: runner.os == 'Linux'
+        working-directory: tools/whitebox-demo
+        run: xvfb-run --auto-servernum node rehearsal/compatibility.mjs --headed
+      - name: Imported applications with virtual Linux display
+        if: runner.os == 'Linux'
+        working-directory: tools/whitebox-demo
+        env:
+          WHITEBOX_TEST_CUSTOM_HEADED: '1'
+        run: xvfb-run --auto-servernum node --test --test-name-pattern="custom import" workbench/custom.test.mjs
+      - name: Save integration evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: whitebox-${{ matrix.os }}
+          path: |
+            .whitebox-demo/compatibility/
+            .whitebox-demo/runs/**/manifest.json
+            .whitebox-demo/runs/**/cases/**/server.log
+            .whitebox-demo/runs/**/cases/**/playwright.log
+          include-hidden-files: true
+          if-no-files-found: ignore

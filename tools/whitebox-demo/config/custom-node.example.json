@@ -1,0 +1,14 @@
+{
+  "name": "My Node application",
+  "directory": "/absolute/path/to/my-project",
+  "adapter": "node",
+  "entry": "backend/server.cjs",
+  "sourceDirectories": ["backend", "frontend"],
+  "frontendDirectory": "frontend",
+  "testDirectory": "test",
+  "source": "backend/server.cjs",
+  "healthPath": "/health",
+  "dataEnvironment": "WHITEBOX_DATA_DIR",
+  "requirements": "",
+  "isolatedData": true
+}

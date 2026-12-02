@@ -1,0 +1,71 @@
+/* Keep the reading surface independent of run details and analysis controls. */
+#application-dialog { width: min(700px, 94vw); max-height: 90dvh; overflow: auto; border: 1px solid #b7c6da; border-radius: 10px; padding: 20px; }
+#application-dialog::backdrop { background: #172d4970; }
+#application-form > label { display: flex; flex-direction: column; gap: 4px; margin: 12px 0; font-size: 14px; }
+#application-form input:not([type=checkbox]), #application-form select { width: 100%; padding: 7px; border: 1px solid #b7c6da; border-radius: 4px; font: inherit; }
+#application-form > .select-all { flex-direction: row; align-items: flex-start; }
+#application-import-status { white-space: pre-wrap; overflow-wrap: anywhere; }
+body.workbench-open { --appbar: min(30px, 4dvh); --filebar: min(22px, 3dvh); --tabbar: min(26px, 3.5dvh); --jumpbar: min(26px, 3.5dvh); height: 100dvh; overflow: hidden; }
+.workbench-open .app-header { height: var(--appbar); padding: 0 14px; gap: 12px; }
+.workbench-open .brand { font-size: 15px; }
+.workbench-open .local-label { padding-left: 12px; }
+.workbench-open .workspace-heading { height: var(--appbar); padding: 0 12px; gap: 8px; flex-direction: row; align-items: center; }
+.workbench-open .workspace-heading > div:first-child { flex: 1 1 0; min-width: 0; }
+.workbench-open #application-root { display: none; }
+.workbench-open .workspace-heading h1 { font-size: 16px; line-height: 22px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.workbench-open .workspace-actions { flex-wrap: nowrap; gap: 8px; min-width: 0; }
+.workbench-open #open-history, .workbench-open #switch-application { flex: none; height: calc(var(--appbar) - 4px); padding: 0 8px; font-size: 13px; line-height: 16px; white-space: nowrap; }
+.workbench-open #run-status { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 210px; }
+.workbench-open .workspace-grid { height: calc(100dvh - 2 * var(--appbar)); min-height: 0; grid-template-columns: 270px minmax(0, 1fr) 330px; grid-template-rows: minmax(0, 1fr); }
+.workbench-open .editor { height: 100%; min-height: 0; }
+.workbench-open .editor-toolbar { height: var(--filebar); flex: 0 0 var(--filebar); padding: 0 10px; flex-wrap: nowrap; gap: 10px; font-size: 13px; }
+.workbench-open #active-file { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.workbench-open #source-version-label { white-space: nowrap; font-size: 12px; flex-shrink: 0; }
+.workbench-open #file-tabs { height: var(--tabbar); flex: 0 0 var(--tabbar); overflow-y: hidden; }
+.file-tab { display: flex; flex: none; align-items: stretch; background: #f5f8fc; border-right: 1px solid #dce3ed; }
+.workbench-open #file-tabs button { font-size: 13px; border: 0; border-radius: 0; padding: 2px 9px; background: transparent; line-height: 21px; }
+.workbench-open #file-tabs button[data-file] { max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.workbench-open #file-tabs .close-tab { padding: 0 7px; font-size: 18px; color: #607087; }
+.workbench-open #file-tabs .close-tab:hover { background: #e0e8f4; color: #20354f; }
+.workbench-open #file-tabs [aria-current=true] { background: white; box-shadow: inset 0 2px #2765b0; }
+.workbench-open .editor-controls { height: var(--jumpbar); flex: 0 0 var(--jumpbar); padding: 0 8px; gap: 8px; flex-wrap: nowrap; font-size: 13px; }
+.workbench-open #jump-form { gap: 5px; flex: none; }
+.workbench-open #line-number { width: 65px; padding: 0 5px; height: 22px; }
+.workbench-open #jump-line { padding: 0 7px; height: 22px; font-size: 13px; }
+.workbench-open #file-info { white-space: nowrap; margin-left: auto; flex-shrink: 0; }
+.workbench-open #editor-status { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: transparent; padding: 0; font-size: 13px; }
+.workbench-open #code-scroll { min-height: 0; flex: 1 1 0; }
+.workbench-open .editor-empty { margin: auto; padding: 20px; }
+.workbench-open #results-panel { grid-column: auto; max-height: none; padding: 12px; }
+.workbench-open #results-panel h2 { font-size: 16px; margin: 4px 0 10px; }
+.workbench-open #run-panel, .workbench-open #coverage-panel { max-height: none; padding: 8px 0; overflow: visible; background: transparent; }
+.workbench-open #run-error { max-height: 130px; overflow: auto; }
+.workbench-open #coverage-warning { max-height: 100px; }
+.workbench-open .coverage-controls { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
+.workbench-open .coverage-controls label { display: grid; grid-template-columns: 62px minmax(0, 1fr); }
+.workbench-open .coverage-controls button { text-align: left; }
+.workbench-open #result-case { max-width: 100%; }
+.workbench-open .sidebar { min-height: 0; }
+.syntax-keyword { color: #7b2cbf; font-weight: 600; }
+.syntax-string { color: #176044; }
+.syntax-comment { color: #63737e; font-style: italic; }
+.syntax-number { color: #934700; }
+.syntax-literal { color: #a02b56; }
+.syntax-type { color: #006783; }
+.syntax-property { color: #245ba0; }
+@media (max-width: 1100px) and (min-width: 701px) {
+  .workbench-open .workspace-grid { grid-template-columns: 220px minmax(0, 1fr) 280px; }
+  .workbench-open #source-version-label { max-width: 125px; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (max-width: 700px) {
+  body.workbench-open { height: auto; overflow: auto; }
+  .workbench-open .workspace-grid { height: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: calc(100dvh - 2 * var(--appbar)) auto auto; }
+  .workbench-open .editor { grid-row: 1; min-width: 0; }
+  .workbench-open .sidebar { grid-row: 2; height: 360px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr; }
+  .workbench-open #results-panel { grid-row: 3; border-top: 1px solid #ced8e6; border-left: 0; }
+  .workbench-open .workspace-heading h1 { max-width: 115px; overflow: hidden; text-overflow: ellipsis; }
+  .workbench-open #run-status { max-width: 70px; }
+  .workbench-open .workspace-actions { gap: 4px; }
+  .workbench-open #open-history, .workbench-open #switch-application { padding: 0 5px; }
+  .workbench-open #source-version-label { display: none; }
+}

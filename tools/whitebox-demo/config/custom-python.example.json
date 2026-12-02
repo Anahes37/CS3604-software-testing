@@ -1,0 +1,14 @@
+{
+  "name": "My Python application",
+  "directory": "/absolute/path/to/my-project",
+  "adapter": "python",
+  "entry": "backend/server.py",
+  "sourceDirectories": ["backend", "frontend"],
+  "frontendDirectory": "frontend",
+  "testDirectory": "test",
+  "source": "backend/server.py",
+  "healthPath": "/health",
+  "dataEnvironment": "WHITEBOX_DATA_DIR",
+  "requirements": "",
+  "isolatedData": true
+}

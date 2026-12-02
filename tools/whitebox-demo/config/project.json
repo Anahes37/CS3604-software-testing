@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "application": "applications/bookstack",
+  "source": "applications/bookstack/backend/src/slices/bookstack.ts",
+  "requirements": "applications/bookstack/requirements/requirements.yaml",
+  "baseline": "applications/bookstack/test/baseline",
+  "output": ".whitebox-demo/runs"
+}

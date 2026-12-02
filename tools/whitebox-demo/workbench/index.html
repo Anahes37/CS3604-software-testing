@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>白盒测试工作台</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/results.css">
+  <link rel="stylesheet" href="/reader.css">
+  <script type="module" src="/client.mjs"></script>
+</head>
+<body>
+  <header class="app-header"><a class="brand" href="/">白盒测试工作台</a><span class="local-label">本地工作区</span></header>
+  <main>
+    <section id="picker" class="picker" aria-labelledby="picker-title">
+      <p class="eyebrow">课程应用 · WHITEBOX</p>
+      <h1 id="picker-title">从一个应用开始</h1>
+      <p class="intro">选择你的课程应用，进入对应的白盒测试工作区。</p>
+      <p id="catalog-status" role="status">正在加载应用…</p>
+      <button id="retry" hidden>重新加载</button>
+      <button id="add-application">添加自有应用</button>
+      <div id="applications" class="application-grid"></div>
+      <p class="phase-note">选择应用后浏览源码、导入测试，支持单个或批量评测。</p>
+    </section>
+    <section id="workspace" hidden aria-labelledby="workspace-title">
+      <div class="workspace-heading">
+        <div><p id="application-root" class="eyebrow"></p><h1 id="workspace-title" tabindex="-1"></h1></div>
+        <div class="workspace-actions"><span id="run-status" role="status">未运行</span><button id="open-history">历史运行</button><button id="switch-application">切换应用</button></div>
+      </div>
+      <div class="workspace-grid">
+        <aside class="sidebar" aria-label="应用文件与测试">
+          <section class="sidebar-section source-section"><div class="panel-title"><h2>源代码</h2><span id="source-count"></span></div><p id="coverage-selection" class="muted">勾选需要采集覆盖的源码</p><p id="source-status" role="status"></p><button id="retry-sources" hidden>重新加载源码</button><nav id="source-tree" aria-label="源码目录"></nav></section>
+          <section class="sidebar-section test-section">
+            <div class="panel-title"><h2>测试</h2><span id="test-count">0 个用例</span></div>
+            <div class="test-actions"><button id="open-import">导入测试</button><button id="run-selected" disabled>评测勾选</button><button id="stop-run" disabled>停止评测</button><button id="remove-selected" disabled>移除勾选</button></div>
+            <label class="select-all"><input id="select-all-tests" type="checkbox" disabled>全选 <span id="selected-test-count">已选 0 个</span></label>
+            <p id="test-message" role="status"></p><ul id="test-list"></ul><p id="tests-empty" class="empty-note">尚未导入测试</p><p class="muted">批量评测逐项隔离执行；分组由你指定。</p>
+          </section>
+        </aside>
+        <section class="editor" aria-label="代码窗口">
+          <div class="editor-toolbar"><span id="active-file">未打开文件</span><span id="source-version-label">只读 · 暂无覆盖数据</span></div>
+          <nav id="file-tabs" aria-label="已打开文件"></nav>
+          <div class="editor-controls"><form id="jump-form"><label for="line-number">行号</label><input id="line-number" type="number" min="1" step="1" required disabled><button id="jump-line" disabled>定位</button></form><span id="editor-status" role="status"></span><span id="file-info"></span></div>
+          <div id="editor-empty" class="editor-empty"><div class="code-mark" aria-hidden="true">{ }</div><h2>选择一个源文件</h2><p id="workspace-description"></p><p class="muted">从左侧展开目录，在这里阅读前后端源码。</p><span class="coverage-label">暂无覆盖数据</span></div>
+          <div id="code-scroll" tabindex="0" aria-label="源码内容" hidden><table class="code-table"><tbody id="code-lines"></tbody></table></div>
+        </section>
+        <aside id="results-panel" aria-label="自动测试结果"><h2>运行与分析</h2>
+          <section id="run-panel" hidden aria-label="当前评测"><div id="history-banner" hidden><span id="history-description"></span><button id="return-current">返回当前工作区</button></div><p id="run-progress" role="status"></p><p id="run-directory"></p><p id="run-error" role="alert"></p><p id="run-connection" role="status"></p><div id="report-actions" hidden><a id="open-report" target="_blank" rel="noopener">打开离线报告</a><a id="download-report">下载 HTML</a><button id="export-report">生成独立报告</button></div><p id="report-message" role="status"></p></section>
+          <section id="coverage-panel" hidden aria-label="覆盖分析">
+            <div class="coverage-controls"><label>视图 <select id="coverage-mode"><option value="case">单个测试</option><option value="baseline">已有测试合并</option><option value="all">全部测试合并</option><option value="compare">新增用例对比</option></select></label><label>结果用例 <select id="result-case"></select></label></div>
+            <div class="coverage-controls"><label>源码版本 <select id="source-version"><option value="current">当前源码（读取时）</option><option value="snapshot">本次运行快照</option></select></label><button id="refresh-source">重新读取文件</button><button id="next-uncovered">下一未覆盖行</button><button id="next-added">下一新增行</button><button id="reload-results">重新加载结果</button></div>
+            <p id="coverage-message" role="status"></p><p id="coverage-summary"></p><p id="coverage-warning" role="status"></p><p id="coverage-note" class="muted"></p>
+            <p class="coverage-legend">绿色：已有命中　蓝色：新增命中　红色：未覆盖　灰色：非统计行　斜纹：数据不足</p>
+          </section>
+          <section aria-label="手动应用"><h3>手动测试</h3><button id="start-manual">启动手动应用</button><button id="stop-manual" disabled>停止手动应用</button><a id="open-manual" target="_blank" rel="noopener" hidden>打开应用页面 ↗</a><p id="manual-status" role="status"></p><p class="muted">新标签页独立操作，保留当前工作区。手动操作不计入自动覆盖。有头评测在运行本服务的电脑弹出 Chromium，执行后自动关闭。</p></section>
+          <h2>自动测试结果</h2><p id="results-status" role="status">运行完成后展示测试结果、断言步骤与失败截图。</p><button id="retry-results" hidden>重新加载结果</button><div id="test-result"></div></aside>
+      </div>
+    </section>
+  </main>
+  <dialog id="application-dialog" aria-labelledby="application-dialog-title">
+    <div class="dialog-heading"><h2 id="application-dialog-title">添加本机应用</h2><button id="close-application-dialog">关闭</button></div>
+    <p class="muted">创建项目副本，不改写原目录，也不安装依赖。应用需为单服务，读取 PORT、HOST，并通过指定环境变量保存数据。Node 使用已构建 JS；Python 使用脚本入口且关闭自动重载。检查会实际启动副本。</p>
+    <form id="application-form">
+      <label>应用名称<input name="name" required maxlength="80" placeholder="我的应用"></label>
+      <label>本机项目绝对目录<input name="directory" required placeholder="例如 C:\projects\my-app 或 /home/me/my-app"></label>
+      <label>后端类型<select name="adapter"><option value="node">Node.js（已构建 JS）</option><option value="python">Python</option></select></label>
+      <label>启动入口<input name="entry" required value="backend/server.cjs"></label>
+      <label>源码目录（逗号分隔）<input name="sourceDirectories" required value="backend,frontend"></label>
+      <label>前端静态文件目录<input name="frontendDirectory" required value="frontend"></label>
+      <label>测试目录<input name="testDirectory" required value="test"></label>
+      <label>默认覆盖文件<input name="source" required value="backend/server.cjs"></label>
+      <label>健康检查路径<input name="healthPath" required value="/health"></label>
+      <label>数据目录环境变量<input name="dataEnvironment" required value="WHITEBOX_DATA_DIR"></label>
+      <label>需求文件（可选）<input name="requirements" placeholder="requirements/requirements.yaml"></label>
+      <label class="select-all"><input name="isolatedData" type="checkbox" required>确认应用通过上述变量保存数据，依赖已安装，无外部数据库／其他服务</label>
+      <p class="muted">除项目绝对目录外，文件路径均相对于项目，使用 /。测试需为固定标题的 .spec.ts/.spec.js Playwright 用例。请保留原项目 node_modules，副本会引用它。</p>
+      <p id="application-import-status" role="status"></p><button id="check-application" type="submit">检查接入并添加</button>
+    </form>
+  </dialog>
+  <dialog id="import-dialog" aria-labelledby="import-title">
+    <div class="dialog-heading"><h2 id="import-title">导入当前应用的测试</h2><button id="close-import">关闭</button></div>
+    <p id="import-description" class="muted">选择 test/ 目录中的测试文件。只将用例加入待评测列表，不修改文件；动态或参数化标题暂不支持。</p>
+    <p id="import-status" role="status"></p><button id="retry-tests" hidden>重新加载测试目录</button>
+    <div id="import-files"></div>
+    <div class="import-footer"><label for="import-kind">导入分组</label><select id="import-kind"><option value="baseline">已有测试</option><option value="demo">新增测试</option></select><button id="confirm-import" disabled>导入所选文件</button></div>
+  </dialog>
+  <dialog id="history-dialog" aria-labelledby="history-title">
+    <div class="dialog-heading"><h2 id="history-title">当前应用的历史运行</h2><button id="close-history">关闭</button></div>
+    <p class="muted">查看保存的源码快照与测试结果，不重新执行测试，也不覆盖已有报告。</p>
+    <p id="history-status" role="status"></p><button id="reload-history">刷新历史列表</button><div id="history-list"></div>
+  </dialog>
+</body>
+</html>
