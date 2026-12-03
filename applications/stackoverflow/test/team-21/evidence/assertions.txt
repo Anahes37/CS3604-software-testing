@@ -1,0 +1,93 @@
+Stack Overflow | Team 21 | cfacdb1 | Playwright 1.58.2
+Course workbench run 2026-12-03T15-53-56-786Z-1c9ad565
+Assertion excerpts from playwright.json
+
+REQ-6.1: Browse popular tags and python questions | passed
+
+T21 BB01 - The home blog link opens its article | failed
+Error: expect(received).toBe(expected) // Object.is equality
+
+Expected: "destination opened"
+Received: "home feed, no target for #overflow-blog"
+
+T21 BB02 - Reopening my profile returns to Activity Summary | failed
+Error: expect(locator).toHaveText(expected) failed
+
+Expected: "Activity"
+Received: "Reputation"
+
+T21 BB03 - Reapplying Newest restores the visible feed selection | failed
+Error: expect(locator).toHaveText(expected) failed
+
+- Expected  - 1
++ Received  + 1
+
+  Array [
+-   "Newest",
++   "Active",
+  ]
+
+T21 WB01 - A Markdown heading ends at a single newline | failed
+Error: Preview heading
+
+expect(locator).toHaveText(expected) failed
+
+- Expected  - 0
++ Received  + 1
+
+  Retry budget
++ Stop after three attempts.
+Error: Published heading
+
+expect(locator).toHaveText(expected) failed
+
+- Expected  - 0
++ Received  + 1
+
+  Retry budget
++ Stop after three attempts.
+
+T21 WB02 - One new http question increments the initialized catalog once | failed
+Error: expect(received).toEqual(expected) // deep equality
+
+- Expected  - 6
++ Received  + 6
+
+  Object {
+    "after": Object {
+-     "http": 9,
+-     "nodejs": 10,
++     "http": 16,
++     "nodejs": 11,
+      "order": Array [
+-       "node.js",
+        "http",
++       "node.js",
+      ],
+    },
+    "before": Object {
+-     "http": 8,
+-     "nodejs": 10,
++     "http": 15,
++     "nodejs": 11,
+      "order": Array [
++       "http",
+        "node.js",
+-       "http",
+      ],
+    },
+  }
+
+T21 WB03 - Score reorders two answers in my activity | failed
+Error: The older 5-point answer should precede the new 0-point answer
+
+expect(locator).toHaveText(expected) failed
+
+- Expected  - 1
++ Received  + 1
+
+  Array [
+-   "How does React state update?",
+    "How should I measure render time? 9a07b6dcb5e55b62-0-7ba4e65581",
++   "How does React state update?",
+  ]
